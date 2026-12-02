@@ -1,6 +1,6 @@
-import { useState } from "react";
 import { FaArrowUpRightFromSquare } from "react-icons/fa6";
 import projects from "../../data/projects";
+import ProjectImageLightbox from "../../components/ProjectImageLightbox";
 import SectionHeading from "./SectionHeading";
 import Reveal from "./Reveal";
 
@@ -13,45 +13,37 @@ const GRADIENTS = [
 ];
 
 /** Project image, or an intentional gradient placeholder with the initial and the stack. */
-function TileImage({ project, index, featured }) {
-  const [failed, setFailed] = useState(!project.image);
-  if (failed) {
-    return (
+function TileImage({ project, index }) {
+  return (
+    <ProjectImageLightbox
+      project={project}
+      imageClassName={`h-full w-full ${project.imageFit === "contain" ? "bg-ink/5 object-contain dark:bg-cream/5" : "object-cover transition-transform duration-500 ease-out motion-reduce:transition-none group-hover:scale-105"}`}
+    >
       <div className={`flex h-full w-full flex-col justify-between bg-gradient-to-br p-5 text-white ${project.badge ? "pt-14" : ""} ${GRADIENTS[index % GRADIENTS.length]}`} role="img" aria-label={project.title}>
-        <span className={`font-neon ${featured ? "text-7xl" : "text-5xl"} leading-none opacity-90`}>{project.title[0]}</span>
+        <span className="font-neon text-5xl leading-none opacity-90">{project.title[0]}</span>
         <span className="text-xs font-medium uppercase tracking-[0.2em] opacity-80">{project.stack.slice(0, 3).join(" · ")}</span>
       </div>
-    );
-  }
-  return (
-    <img
-      src={project.image}
-      alt={project.title}
-      loading="lazy"
-      decoding="async"
-      onError={() => setFailed(true)}
-      className="h-full w-full object-cover transition-transform duration-500 ease-out motion-reduce:transition-none group-hover:scale-105"
-    />
+    </ProjectImageLightbox>
   );
 }
 
-function ProjectTile({ project, index, featured }) {
+function ProjectTile({ project, index }) {
   return (
     <Reveal
       as="article"
       delay={index * 70}
-      className={`group flex flex-col overflow-hidden rounded-3xl border border-ink/10 bg-white/70 shadow-sm transition-[transform,box-shadow] duration-300 ease-out motion-reduce:transition-none hover:-translate-y-1 hover:shadow-xl hover:shadow-ink/10 dark:border-cream/10 dark:bg-night-800/70 dark:hover:shadow-black/40 ${
-        featured ? "md:col-span-4 md:row-span-2" : "md:col-span-2"
-      }`}
+      className="group flex flex-col overflow-hidden rounded-3xl border border-ink/10 bg-white/70 shadow-sm transition-[transform,box-shadow] duration-300 ease-out motion-reduce:transition-none hover:-translate-y-1 hover:shadow-xl hover:shadow-ink/10 dark:border-cream/10 dark:bg-night-800/70 dark:hover:shadow-black/40"
     >
-      <div className={`relative overflow-hidden ${featured ? "aspect-[16/10] md:aspect-auto md:min-h-[18rem] md:flex-1" : "aspect-[16/10]"}`}>
-        <TileImage project={project} index={index} featured={featured} />
+      <div className="relative aspect-[16/10] shrink-0 overflow-hidden">
+        <div className="absolute inset-0">
+          <TileImage project={project} index={index} />
+        </div>
         {project.badge && (
-          <span className="absolute left-4 top-4 rounded-full bg-lamp px-2.5 py-1 text-xs font-semibold text-ink shadow">{project.badge}</span>
+          <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-lamp px-2.5 py-1 text-xs font-semibold text-ink shadow">{project.badge}</span>
         )}
       </div>
-      <div className="flex flex-col gap-3 p-5">
-        <h3 className={`font-semibold ${featured ? "text-2xl" : "text-lg"}`}>{project.title}</h3>
+      <div className="flex flex-1 flex-col gap-3 p-5">
+        <h3 className="text-lg font-semibold">{project.title}</h3>
         <p className="text-sm leading-relaxed text-ink/80 dark:text-cream/80">{project.description}</p>
         <ul className="flex flex-wrap gap-1.5" aria-label={`${project.title} tech stack`}>
           {project.stack.map((item) => (
@@ -83,14 +75,13 @@ function ProjectTile({ project, index, featured }) {
   );
 }
 
-/** Bento grid: the first project (Nomad) is featured, the rest are smaller tiles. */
 export default function Projects() {
   return (
     <section id="projects" aria-labelledby="projects-heading" className="scroll-mt-24">
-      <SectionHeading index={3} id="projects" title="Projects" lede="Things I've shipped or am building, from Flutter apps to an AI circuit tool." />
-      <div className="grid gap-5 md:grid-cols-6">
+      <SectionHeading index={3} id="projects" title="Projects" lede="Things I've shipped across web, desktop, mobile and connected devices." />
+      <div className="grid auto-rows-fr grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {projects.map((project, i) => (
-          <ProjectTile key={project.id} project={project} index={i} featured={i === 0} />
+          <ProjectTile key={project.id} project={project} index={i} />
         ))}
       </div>
     </section>

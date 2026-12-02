@@ -40,7 +40,7 @@ export default function Experience() {
   useTimelineProgress(list);
   return (
     <section id="experience" aria-labelledby="experience-heading" className="scroll-mt-24">
-      <SectionHeading index={2} id="experience" title="Experience" lede="Freelance mobile and backend work, plus the internships that led there." />
+      <SectionHeading index={2} id="experience" title="Experience" lede="Product engineering across Flutter, FastAPI and PostgreSQL, plus the internships that led there." />
       <ol ref={list} className="timeline relative mx-auto max-w-4xl">
         {/* Track and the scroll-linked fill */}
         <span aria-hidden="true" className="absolute bottom-3 left-[7px] top-3 w-0.5 rounded-full bg-ink/10 dark:bg-cream/10 sm:left-[calc(9.5rem+7px)]" />

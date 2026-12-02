@@ -6,7 +6,7 @@ const profile = {
   timeZone: "Asia/Kolkata",
   email: "saffrontdionysius@gmail.com",
   bio:
-    "Software Engineer with 3 years of experience building cross-platform mobile apps in Flutter and Dart, with REST API backends in FastAPI (Python) on PostgreSQL and Supabase. Experienced in database design and end-to-end delivery for remote freelance clients, from UI to backend.",
+    "Software engineer with 3 years of experience building and shipping cross-platform applications. Delivered a production social media scheduling product end to end, owning the user interface, business logic, REST APIs and data layer.",
   resume: "/assets/resume.pdf",
   siteUrl: "https://sddev.netlify.app",
   links: [

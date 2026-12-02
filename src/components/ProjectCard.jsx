@@ -1,39 +1,31 @@
-import { useState } from "react";
 import { FaArrowUpRightFromSquare } from "react-icons/fa6";
+import ProjectImageLightbox from "./ProjectImageLightbox";
 
-function ProjectImage({ src, alt }) {
-  const [failed, setFailed] = useState(!src);
-
-  if (failed) {
-    return (
+function ProjectImage({ project }) {
+  return (
+    <ProjectImageLightbox
+      project={project}
+      imageClassName={`h-full w-full ${project.imageFit === "contain" ? "bg-ink/5 object-contain dark:bg-cream/5" : "object-cover"}`}
+    >
       <div
         role="img"
-        aria-label={alt}
-        className="flex h-40 w-full items-center justify-center bg-gradient-to-br from-sage-400/30 to-wood-300/40 px-4 text-center text-lg font-semibold text-ink/70 dark:from-sage-600/30 dark:to-night-700 dark:text-cream/70"
+        aria-label={project.title}
+        className="flex h-full w-full items-center justify-center bg-gradient-to-br from-sage-400/30 to-wood-300/40 px-4 text-center text-lg font-semibold text-ink/70 dark:from-sage-600/30 dark:to-night-700 dark:text-cream/70"
       >
-        {alt}
+        {project.title}
       </div>
-    );
-  }
-
-  return (
-    <img
-      src={src}
-      alt={alt}
-      loading="lazy"
-      decoding="async"
-      onError={() => setFailed(true)}
-      className="h-40 w-full object-cover"
-    />
+    </ProjectImageLightbox>
   );
 }
 
 export default function ProjectCard({ project }) {
-  const { title, description, stack, links, image, badge } = project;
+  const { title, description, stack, links, badge } = project;
 
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl border border-ink/10 bg-white/70 shadow-sm transition-shadow hover:shadow-md dark:border-cream/10 dark:bg-night-800/70">
-      <ProjectImage src={image} alt={title} />
+      <div className="h-40 shrink-0">
+        <ProjectImage project={project} />
+      </div>
       <div className="flex flex-1 flex-col gap-3 p-4">
         <div className="flex flex-wrap items-center gap-2">
           <h3 className="text-lg font-semibold">{title}</h3>

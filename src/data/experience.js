@@ -1,16 +1,16 @@
 // Roles in display order (most recent first). `end` is null for single-month roles.
 const experience = [
   {
-    id: "freelance",
+    id: "aceman",
     role: "Software Engineer",
-    company: "Freelance",
-    location: "Remote (Leeds, UK)",
+    company: "Aceman Software Solutions Ltd",
+    location: "Remote · Leeds, UK",
     start: "Nov 2023",
-    end: "Present",
+    end: "Oct 2026",
     bullets: [
-      "Build cross-platform mobile apps end to end in Flutter and Dart, owning the UI, business logic, backend and data layer.",
-      "Develop REST APIs with FastAPI (Python).",
-      "Design and manage databases for app backends using PostgreSQL and Supabase.",
+      "Built SocialPostxr, a social media scheduling product for UK small businesses that turns photos or a one-line brief into finished posts, then schedules and publishes them once approved.",
+      "Shipped the cross-platform Flutter application at app.socialpostxr.com, owning the UI, business logic, backend and data layer.",
+      "Developed REST APIs with FastAPI (Python) and managed the PostgreSQL and Supabase data layer.",
     ],
   },
   {
@@ -21,8 +21,8 @@ const experience = [
     start: "Jul 2023",
     end: null,
     bullets: [
-      "Developed Android applications in Flutter and Dart.",
-      "Designed app screens and UI layouts with Flutter widgets, following Material Design guidelines.",
+      "Developed Android applications in Flutter and Dart, with app screens and UI layouts built from Flutter widgets following Material Design guidelines.",
+      "Built a sticky notes app with Provider state management and Cloud Firestore.",
     ],
   },
   {
