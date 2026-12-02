@@ -41,11 +41,11 @@ const projects = [
     id: "note-warden",
     title: "Note Warden",
     description:
-      "Note-taking app that lets students organise notes into separate collections.",
-    stack: ["Flutter", "Dart"],
-    links: [{ label: "GitHub", url: "https://github.com/Saffron-codes/note_warden" }],
-    image:
-      "https://raw.githubusercontent.com/Saffron-codes/note_warden/dev/assets/Note%20Warden.png",
+      "Flutter app that organizes image and PDF notes into separate collections, with in-app PDF viewing, file picking and share-to-app imports.",
+    stack: ["Flutter", "Dart", "BLoC", "SQLite"],
+    links: [{ label: "App & privacy", url: "/notewarden/" }, { label: "GitHub", url: "https://github.com/Saffron-codes/notewarden" }],
+    image: "/notewarden/icon.png",
+    imageFit: "contain",
   },
   {
     id: "deskpulse",

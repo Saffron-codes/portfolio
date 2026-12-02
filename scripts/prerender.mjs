@@ -90,6 +90,7 @@ const newest = posts[0]?.updated || today;
 const urls = [
   { loc: `${SITE_URL}/`, lastmod: today, priority: "1.0" },
   { loc: absoluteUrl(BLOG_PATH), lastmod: newest, priority: "0.8" },
+  ...["/notewarden/", "/notewarden/privacy/", "/notewarden/terms/", "/notewarden/support/"].map((path) => ({ loc: absoluteUrl(path), lastmod: "2026-12-02", priority: path === "/notewarden/" ? "0.7" : "0.3" })),
   ...posts.map((post) => ({ loc: absoluteUrl(postPath(post.slug)), lastmod: post.updated || post.date, priority: "0.7" })),
 ];
 write(
